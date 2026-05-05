@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68,<77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pfc-archiver-influxdb"
+version = "0.1.0"
+description = "Autonomous PFC cold-archive daemon for InfluxDB 2.x"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = [
+    "pfc", "jsonl", "compression", "logs", "archiving", "daemon",
+    "influxdb", "influxdb2", "cold-storage", "time-series", "s3",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Topic :: System :: Logging",
+    "Topic :: System :: Archiving",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "influxdb-client>=1.36",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+s3  = ["boto3>=1.26"]
+all = ["boto3>=1.26"]
+
+[project.scripts]
+pfc-archiver-influxdb = "pfc_archiver_influxdb:main"
+
+[project.urls]
+Homepage   = "https://github.com/ImpossibleForge/pfc-archiver-influxdb"
+Repository = "https://github.com/ImpossibleForge/pfc-archiver-influxdb"
+
+[tool.setuptools]
+py-modules = ["pfc_archiver_influxdb"]

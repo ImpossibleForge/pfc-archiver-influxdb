@@ -1,0 +1,60 @@
+# pfc-archiver-influxdb — InfluxDB 2.x Configuration Example
+# ===========================================================
+# Copy this file, adjust values, then run:
+#   python pfc_archiver_influxdb.py --config config/influxdb.toml --dry-run
+#   python pfc_archiver_influxdb.py --config config/influxdb.toml --once
+#   python pfc_archiver_influxdb.py --config config/influxdb.toml   # daemon mode
+
+# ---------------------------------------------------------------------------
+# Source database (InfluxDB 2.x)
+# ---------------------------------------------------------------------------
+[db]
+url         = "http://localhost:8086"   # InfluxDB 2.x HTTP endpoint
+token       = "my-token"               # InfluxDB API token (all-access or bucket-scoped)
+org         = "my-org"                 # InfluxDB organization name
+bucket      = "my-bucket"              # Source bucket to archive from
+measurement = "logs"                   # Measurement to archive
+
+# Optional: earliest point to scan for old data (ISO 8601 or RFC3339).
+# Default: 1970-01-01T00:00:00Z (epoch). For large buckets, set this to
+# a recent year to speed up the initial scan.
+# scan_start = "2022-01-01T00:00:00Z"
+
+# ---------------------------------------------------------------------------
+# Archive settings
+# ---------------------------------------------------------------------------
+[archive]
+# Data older than retention_days will be archived + (optionally) deleted.
+retention_days       = 90
+
+# Partition size: each archive file covers partition_days of data.
+# Smaller = more files, more granular recovery. Recommended: 7 or 30.
+partition_days       = 30
+
+# Archive destination:
+#   S3:    "s3://my-bucket/cold-storage/"
+#   Local: "/mnt/nas/pfc-archives/"  or  "./local-archives/"
+output_dir           = "./local-archives/"
+
+# S3 options (only used if output_dir starts with s3://)
+# s3_region     = "eu-central-1"
+# s3_endpoint   = ""             # leave empty for AWS, or set MinIO URL
+# s3_access_key = ""             # leave empty to use env vars / IAM role
+# s3_secret_key = ""
+
+# Verify archive row count == exported row count before deleting from DB.
+verify               = true
+
+# DELETE archived records from source bucket after successful verify.
+# Set to false first to test without data loss risk!
+delete_after_archive = false   # ← change to true when confident
+
+# Directory for JSON run logs.
+log_dir              = "./archive_logs/"
+
+# ---------------------------------------------------------------------------
+# Daemon settings (ignored when --once is used)
+# ---------------------------------------------------------------------------
+[daemon]
+# How often to check for new archivable partitions (in seconds).
+interval_seconds = 3600       # 1 hour
