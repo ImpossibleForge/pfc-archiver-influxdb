@@ -3,8 +3,14 @@ __pycache__/
 *.egg-info/
 dist/
 build/
+.venv/
+venv/
 .pytest_cache/
+.env
 local-archives/
 archive_logs/
+test-archives/
+test-logs/
 *.pfc
-*.pfc.bidx
+*.bidx
+.pfc_buffer.*

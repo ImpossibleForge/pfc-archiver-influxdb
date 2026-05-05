@@ -100,6 +100,14 @@ WHERE _field = 'usage_idle'
 - [pfc-archiver-cratedb](https://github.com/ImpossibleForge/pfc-archiver-cratedb) — same pattern for CrateDB
 - [pfc-archiver-questdb](https://github.com/ImpossibleForge/pfc-archiver-questdb) — same pattern for QuestDB
 
+## Disclaimer
+
+pfc-archiver-influxdb is an independent open-source project and is not affiliated with, endorsed by, or associated with InfluxData, Inc. or the InfluxDB project.
+
+---
+
 ## License
 
-MIT — see [LICENSE](LICENSE)
+pfc-archiver-influxdb (this repository) is released under the MIT License — see [LICENSE](LICENSE).
+
+The PFC-JSONL binary (`pfc_jsonl`) is proprietary software — free for personal and open-source use. Commercial use requires a license: [info@impossibleforge.com](mailto:info@impossibleforge.com)
